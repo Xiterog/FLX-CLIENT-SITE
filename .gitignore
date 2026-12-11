@@ -1,0 +1,5 @@
+/freebuff-sites-build/
+/.freebuff/
+/artifacts/
+/downloads/
+*.zip
