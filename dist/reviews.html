@@ -3,8 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FLX Client — Reviews</title>
-<meta name="description" content="Read player reviews of the FLX client, and write your own with a star rating.">
+<title>FLX Client Reviews — Player Ratings and Feedback</title>
+<meta name="description" content="Read player reviews of the FLX Minecraft client for Windows. Add your own star rating and review, and it shows on this page.">
+<link rel="canonical" href="https://client.flerix.cc/reviews">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FLX Client">
+<meta property="og:title" content="FLX Client Reviews — Player Ratings and Feedback">
+<meta property="og:description" content="Read player reviews of the FLX Minecraft client for Windows. Add your own star rating and review.">
+<meta property="og:url" content="https://client.flerix.cc/reviews">
+<meta property="og:image" content="https://client.flerix.cc/images/hud/hud-03.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FLX Client Reviews — Player Ratings and Feedback">
+<meta name="twitter:description" content="Read player reviews of the FLX Minecraft client for Windows. Add your own star rating and review.">
+<meta name="twitter:image" content="https://client.flerix.cc/images/hud/hud-03.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"FLX Client Reviews","url":"https://client.flerix.cc/reviews","description":"Player reviews and star ratings for the FLX Minecraft client.","isPartOf":{"@type":"WebSite","name":"FLX Client","url":"https://client.flerix.cc/"}}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap">
@@ -26,39 +42,43 @@
     <div class="stamp">Client v1.0.6<br>Windows 10/11</div>
   </div>
 
-  <p class="lead">Read what players say about FLX. Pick a star rating, write your own note, and it appears on this page.</p>
+  <p class="lead">Read what players say about FLX. Pick a star rating, write your review, and it appears on this page.</p>
 
   <div class="grade">
     <div><b id="revAvg">—</b><span>Average rating</span></div>
-    <div><b id="revCount">0</b><span>Reviews</span></div>
+    <div><b id="revCount">—</b><span>Reviews</span></div>
     <div><b>1.0.6</b><span>Current version</span></div>
   </div>
 
-  <div class="doc">
-    <section>
-      <h2><span>01</span>Write a review</h2>
+  <div class="rgrid">
+    <section class="panel" aria-labelledby="writeTitle">
+      <h2 class="ptitle" id="writeTitle">Write a review</h2>
       <form id="revForm" class="revform" novalidate>
         <div class="field">
           <label for="revName">Your name</label>
           <input id="revName" name="name" type="text" maxlength="40" autocomplete="nickname" placeholder="PixelRaider" required>
         </div>
         <div class="field">
-          <span class="label">Your rating</span>
-          <div class="stars" id="revStars" role="group" aria-label="Star rating"></div>
+          <span class="label" id="starsLabel">Your rating</span>
+          <div class="stars" id="revStars" role="group" aria-labelledby="starsLabel"></div>
         </div>
         <div class="field">
           <label for="revText">Your review</label>
-          <textarea id="revText" name="body" rows="4" maxlength="600" placeholder="What do you like about the client?" required></textarea>
+          <textarea id="revText" name="body" rows="5" maxlength="600" placeholder="What do you like about the client?" required></textarea>
         </div>
-        <button class="btn" type="submit"><i></i>SEND REVIEW</button>
+        <button class="btn" type="submit"><i></i>PUBLISH REVIEW</button>
         <p class="msg" id="revMsg" role="status"></p>
       </form>
+      <p class="pnote">The review opens on GitHub. You need a free GitHub account. Press <b>Submit new issue</b> there, and your review appears here.</p>
     </section>
 
-    <section>
-      <h2><span>02</span>What players say</h2>
+    <section aria-labelledby="listTitle">
+      <div class="lhead">
+        <h2 id="listTitle">What players say</h2>
+        <a href="https://github.com/Xiterog/flerix-client/issues" target="_blank" rel="noopener">ALL ON GITHUB →</a>
+      </div>
       <div class="reviews" id="revList"></div>
-      <p class="msg" id="revEmpty">No reviews yet. Write the first one.</p>
+      <div class="empty" id="revEmpty">Loading reviews…</div>
     </section>
   </div>
 

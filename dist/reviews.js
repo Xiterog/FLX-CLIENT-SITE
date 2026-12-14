@@ -1,15 +1,10 @@
 // Reviews for the FLX site.
-// Fill these two values from your Supabase project: Project Settings -> API.
-// The anon (public) key is safe in the browser. Row level security protects the table.
-const SUPABASE_URL = 'https://YOUR-PROJECT.supabase.co';
-const SUPABASE_ANON_KEY = 'YOUR-ANON-KEY';
+// A review is a public GitHub issue on the client repo, so there is no server and no key.
+// The page reads the issues with the public GitHub API and shows them as review cards.
+const REPO = 'Xiterog/flerix-client';
+const LIST_URL = `https://api.github.com/repos/${REPO}/issues?state=open&per_page=50&sort=created&direction=desc`;
+const NEW_URL = `https://github.com/${REPO}/issues/new`;
 
-const ready = !SUPABASE_URL.includes('YOUR-PROJECT') && !SUPABASE_ANON_KEY.includes('YOUR-ANON');
-const head = () => ({
-  'Content-Type': 'application/json',
-  'apikey': SUPABASE_ANON_KEY,
-  'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-});
 const $ = id => document.getElementById(id);
 const list = $('revList'), empty = $('revEmpty'), form = $('revForm'), msg = $('revMsg');
 const countEl = $('revCount'), avgEl = $('revAvg');
@@ -29,42 +24,65 @@ function stars(value) {
   return box;
 }
 
+/* ---------- one issue -> one review ---------- */
+function parse(issue) {
+  const body = issue.body || '';
+  const r = Number((body.match(/Rating:\s*([1-5])\s*\/\s*5/) || [])[1]) || 0;
+  const name = ((body.match(/Name:\s*(.+)/) || [])[1] || issue.user.login).trim().slice(0, 40);
+  const cut = body.search(/\r?\n\r?\n/);
+  const text = (cut > -1 ? body.slice(cut + 2) : body.replace(/^.*$/gm, '')).trim().slice(0, 600);
+  return {name, rating: r, text, date: issue.created_at, url: issue.html_url};
+}
+
 /* ---------- show the reviews ---------- */
 function render(rows) {
   list.replaceChildren();
   empty.hidden = rows.length > 0;
+  if (!rows.length) {
+    empty.textContent = 'No reviews yet. Be the first to write one.';
+    countEl.textContent = '0';
+    avgEl.textContent = '—';
+    return;
+  }
   for (const row of rows) {
     const fig = document.createElement('figure');
-    const q = document.createElement('p');
-    q.className = 'text';
-    q.textContent = row.body;
-    const cap = document.createElement('figcaption');
+    const who = document.createElement('div');
+    who.className = 'who';
     const b = document.createElement('b');
     b.textContent = row.name;
     const d = document.createElement('span');
-    d.textContent = new Date(row.created_at).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'});
-    cap.append(b, d);
-    fig.append(stars(row.rating), q, cap);
+    d.textContent = new Date(row.date).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'});
+    const a = document.createElement('a');
+    a.href = row.url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = 'GITHUB';
+    who.append(b, d, a);
+    const q = document.createElement('p');
+    q.className = 'text';
+    q.textContent = row.text;
+    fig.append(who, stars(row.rating), q);
     list.append(fig);
   }
+  const rated = rows.filter(r => r.rating > 0);
   countEl.textContent = String(rows.length);
-  const avg = rows.length ? rows.reduce((a, r) => a + r.rating, 0) / rows.length : 0;
-  avgEl.textContent = rows.length ? avg.toFixed(1) : '—';
+  avgEl.textContent = rated.length ? (rated.reduce((a, r) => a + r.rating, 0) / rated.length).toFixed(1) : '—';
 }
 
 async function load() {
-  if (!ready) {
-    empty.textContent = 'Reviews are not connected yet.';
-    form.hidden = true;
-    return;
-  }
   try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/reviews?select=name,rating,body,created_at&published=eq.true&order=created_at.desc&limit=50`, {headers: head()});
+    const res = await fetch(LIST_URL, {headers: {Accept: 'application/vnd.github+json'}});
     if (!res.ok) throw new Error(res.status);
-    render(await res.json());
+    const issues = await res.json();
+    render(issues
+      .filter(i => !i.pull_request && /^review\b/i.test(i.title || ''))
+      .map(parse)
+      .filter(r => r.text.length > 2));
   } catch (e) {
     empty.hidden = false;
     empty.textContent = 'Reviews cannot load right now. Try again later.';
+    countEl.textContent = '—';
+    avgEl.textContent = '—';
   }
 }
 
@@ -84,38 +102,25 @@ for (let i = 1; i <= 5; i++) {
       el.classList.toggle('on', k < i);
       el.setAttribute('aria-pressed', String(k < i));
     });
+    say('');
   });
   picker.append(b);
 }
 
 /* ---------- send a review ---------- */
-form.addEventListener('submit', async e => {
+form.addEventListener('submit', e => {
   e.preventDefault();
-  const name = $('revName').value.trim();
-  const body = $('revText').value.trim();
+  const name = $('revName').value.trim().replace(/\s+/g, ' ');
+  const text = $('revText').value.trim();
   if (!rating) return say('Pick a star rating first.');
   if (name.length < 2) return say('Write your name.');
-  if (body.length < 5) return say('Write a few words about the client.');
-  const btn = form.querySelector('button[type="submit"]');
-  btn.disabled = true;
-  say('Sending…');
-  try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/reviews`, {
-      method: 'POST',
-      headers: {...head(), 'Prefer': 'return=minimal'},
-      body: JSON.stringify({name, rating, body}),
-    });
-    if (!res.ok) throw new Error(res.status);
-    form.reset();
-    rating = 0;
-    [...picker.children].forEach(el => { el.classList.remove('on'); el.setAttribute('aria-pressed', 'false'); });
-    say('Thank you. Your review is on the page.');
-    await load();
-  } catch (err) {
-    say('Could not send your review. Try again in a moment.');
-  } finally {
-    btn.disabled = false;
-  }
+  if (text.length < 5) return say('Write a few words about the client.');
+  const title = `Review: ${name}`;
+  const body = `Rating: ${rating}/5\nName: ${name}\n\n${text}`;
+  const url = `${NEW_URL}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+  const win = window.open(url, '_blank', 'noopener');
+  if (!win) return say('Turn on pop-ups for this site, then send the review again.');
+  say('GitHub opened in a new tab. Press “Submit new issue” there.');
 });
 
 function say(text) { msg.textContent = text; }

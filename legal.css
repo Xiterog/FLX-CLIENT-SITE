@@ -41,15 +41,29 @@ h1{font-weight:400;font-size:clamp(46px,9vw,132px);line-height:.9;letter-spacing
 .grade div{border:1px solid var(--line);border-radius:6px;padding:20px 22px}
 .grade b{display:block;font-weight:400;font-size:clamp(30px,4vw,44px);letter-spacing:-.04em;line-height:1}
 .grade span{display:block;margin-top:8px;font:400 10.5px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--mid);text-transform:uppercase}
-.reviews{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-.reviews figure{border:1px solid var(--line);border-radius:6px;padding:24px 26px;display:flex;flex-direction:column;gap:16px}
-.reviews .text{font-size:15px;line-height:1.5;color:var(--ink)}
-.card-stars{display:flex;gap:3px;font-size:13px;line-height:1;color:var(--ink)}
-.card-stars .off{color:#4a4845}
-.reviews figcaption{display:flex;align-items:baseline;gap:12px;font-size:13px}
-.reviews figcaption b{font-weight:500}
-.reviews figcaption span{font:400 10.5px 'IBM Plex Mono',monospace;letter-spacing:.07em;color:var(--mid);text-transform:uppercase}
-.revform{display:grid;gap:16px;margin:20px 0 8px;max-width:560px}
+.rgrid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:48px;align-items:start;margin-top:38px}
+.panel{border:1px solid var(--line);border-radius:8px;padding:24px;background:rgba(244,241,234,.02)}
+.ptitle{font-size:15px;font-weight:500;letter-spacing:-.01em}
+.pnote{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.03em;line-height:1.7;color:var(--mid)}
+.pnote b{color:var(--ink);font-weight:500}
+.lhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.lhead h2{font-size:15px;font-weight:500;letter-spacing:-.01em}
+.lhead a{font:400 10.5px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--mid);text-decoration:none;white-space:nowrap;transition:color .2s}
+.lhead a:hover{color:var(--ink)}
+.reviews{display:grid;gap:12px;margin-top:16px}
+.reviews figure{border:1px solid var(--line);border-radius:8px;padding:18px 20px;display:flex;flex-direction:column;gap:11px;transition:border-color .2s}
+.reviews figure:hover{border-color:rgba(244,241,234,.3)}
+.reviews .who{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.reviews .who b{font-weight:500;font-size:13.5px}
+.reviews .who span{font:400 10.5px 'IBM Plex Mono',monospace;letter-spacing:.07em;color:var(--mid);text-transform:uppercase}
+.reviews .who a{margin-left:auto;font:400 10.5px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--mid);text-decoration:none;transition:color .2s}
+.reviews .who a:hover{color:var(--ink)}
+.reviews .text{font-size:14.5px;line-height:1.55;color:var(--ink)}
+.card-stars{display:flex;gap:3px;font-size:12px;line-height:1;color:var(--ink)}
+.card-stars .off{color:#46443f}
+.empty{border:1px dashed var(--line);border-radius:8px;padding:30px 24px;margin-top:16px;text-align:center;font:400 11.5px 'IBM Plex Mono',monospace;letter-spacing:.05em;color:var(--mid)}
+.empty[hidden]{display:none}
+.revform{display:grid;gap:16px;margin:18px 0 0;max-width:560px}
 .revform[hidden]{display:none}
 .field{display:grid;gap:8px}
 .field label,.field .label{font:400 10.5px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--mid);text-transform:uppercase}
@@ -74,8 +88,12 @@ footer a:hover,footer a[aria-current="page"]{color:var(--ink)}
   .top{grid-template-columns:1fr;gap:14px;padding-bottom:24px}
   .stamp{justify-self:start;text-align:left;padding-bottom:0}
   .lead{margin-top:26px}
-  .grade{grid-template-columns:1fr}
-  .reviews{grid-template-columns:1fr}
+  .grade{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:26px}
+  .grade div{padding:14px 12px}
+  .grade b{font-size:24px}
+  .grade span{font-size:9px;letter-spacing:.05em}
+  .rgrid{grid-template-columns:1fr;gap:34px}
+  .reviews .who a{margin-left:0}
   .callout{padding:20px}
   header nav a{padding:0 11px}
 }
