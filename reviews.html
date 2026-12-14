@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FLX Client — Reviews</title>
-<meta name="description" content="What players say about the FLX client: speed, HUD, mod manager and PvP.">
+<meta name="description" content="Read player reviews of the FLX client, and write your own with a star rating.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap">
@@ -26,40 +26,39 @@
     <div class="stamp">Client v1.0.6<br>Windows 10/11</div>
   </div>
 
-  <p class="lead">Short notes from players who use FLX every day. Send yours with a GitHub issue and we will add the best ones here.</p>
+  <p class="lead">Read what players say about FLX. Pick a star rating, write your own note, and it appears on this page.</p>
 
   <div class="grade">
+    <div><b id="revAvg">—</b><span>Average rating</span></div>
+    <div><b id="revCount">0</b><span>Reviews</span></div>
     <div><b>1.0.6</b><span>Current version</span></div>
-    <div><b>11</b><span>HUD screens</span></div>
-    <div><b>1.19–1.21</b><span>Minecraft range</span></div>
   </div>
 
   <div class="doc">
     <section>
-      <h2><span>01</span>What players say</h2>
-      <div class="reviews">
-        <figure>
-          <q>The menu opens with Right Shift and the FPS stays high in a big fight. That is what I wanted.</q>
-          <figcaption><b>PixelRaider</b><span>PvP</span></figcaption>
-        </figure>
-        <figure>
-          <q>The mod manager is clean. I turned on the FPS boost and the difference was easy to see.</q>
-          <figcaption><b>NovaCraft</b><span>Survival</span></figcaption>
-        </figure>
-        <figure>
-          <q>The friends list works. I can see who is online before I open the game.</q>
-          <figcaption><b>QuartzLine</b><span>Multiplayer</span></figcaption>
-        </figure>
-        <figure>
-          <q>The HUD looks sharp and does not hide the screen. Good for building too.</q>
-          <figcaption><b>EmberVale</b><span>Builder</span></figcaption>
-        </figure>
-      </div>
+      <h2><span>01</span>Write a review</h2>
+      <form id="revForm" class="revform" novalidate>
+        <div class="field">
+          <label for="revName">Your name</label>
+          <input id="revName" name="name" type="text" maxlength="40" autocomplete="nickname" placeholder="PixelRaider" required>
+        </div>
+        <div class="field">
+          <span class="label">Your rating</span>
+          <div class="stars" id="revStars" role="group" aria-label="Star rating"></div>
+        </div>
+        <div class="field">
+          <label for="revText">Your review</label>
+          <textarea id="revText" name="body" rows="4" maxlength="600" placeholder="What do you like about the client?" required></textarea>
+        </div>
+        <button class="btn" type="submit"><i></i>SEND REVIEW</button>
+        <p class="msg" id="revMsg" role="status"></p>
+      </form>
     </section>
 
     <section>
-      <h2><span>02</span>Send your review</h2>
-      <p>Tell us your version and the mods you use. Open <a href="https://github.com/Xiterog/FLX-CLIENT-SITE/issues" target="_blank" rel="noopener">a GitHub issue</a> and we will read it.</p>
+      <h2><span>02</span>What players say</h2>
+      <div class="reviews" id="revList"></div>
+      <p class="msg" id="revEmpty">No reviews yet. Write the first one.</p>
     </section>
   </div>
 
@@ -74,5 +73,6 @@
   <nav><a href="reviews.html" aria-current="page">Reviews</a><a href="privacy.html">Privacy</a><a href="security.html">Security</a><a href="terms.html">Terms</a></nav>
   <a href="index.html">Back to the site →</a>
 </footer>
+<script type="module" src="reviews.js"></script>
 </body>
 </html>
