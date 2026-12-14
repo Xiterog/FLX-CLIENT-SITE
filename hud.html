@@ -51,6 +51,9 @@ footer a{text-decoration:none;color:var(--ink)}
 #lb button{background:none;border:1px solid rgba(244,241,234,.45);border-radius:99px;color:var(--ink);height:30px;padding:0 13px;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.07em;cursor:pointer;transition:background .2s,color .2s}
 #lb button:hover{background:var(--ink);color:var(--bg)}
 #lb .x{position:absolute;right:28px;top:24px}
+footer .legal{display:flex;gap:18px;flex-wrap:wrap}
+footer .legal a{color:var(--mid);transition:color .2s}
+footer .legal a:hover{color:var(--ink)}
 @media (max-width:820px){
   .wrap,header,footer{padding-left:18px;padding-right:18px}
   .intro{grid-template-columns:1fr;gap:18px;padding-top:64px}
@@ -81,7 +84,7 @@ footer a{text-decoration:none;color:var(--ink)}
   <section class="grid" id="grid" aria-label="FLX screens"></section>
 </main>
 
-<footer><span>FLX Client — HUD</span><a href="index.html">Back to the site →</a></footer>
+<footer><span>FLX Client — HUD</span><nav class="legal"><a href="reviews.html">Reviews</a><a href="privacy.html">Privacy</a><a href="security.html">Security</a><a href="terms.html">Terms</a></nav><a href="index.html">Back to the site →</a></footer>
 
 <div id="lb" aria-hidden="true" role="dialog" aria-label="Screen preview">
   <button class="x" type="button" data-x>CLOSE ✕</button>
