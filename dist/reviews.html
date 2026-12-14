@@ -66,16 +66,16 @@
           <label for="revText">Your review</label>
           <textarea id="revText" name="body" rows="5" maxlength="600" placeholder="What do you like about the client?" required></textarea>
         </div>
-        <button class="btn" type="submit"><i></i>PUBLISH REVIEW</button>
+        <button class="btn" id="revSend" type="submit"><i></i>SEND REVIEW</button>
         <p class="msg" id="revMsg" role="status"></p>
       </form>
-      <p class="pnote">The review opens on GitHub. You need a free GitHub account. Press <b>Submit new issue</b> there, and your review appears here.</p>
+      <p class="pnote" id="revNote">No account is needed once the review database is connected. Until then the review opens on GitHub, and you need a free GitHub account.</p>
     </section>
 
     <section aria-labelledby="listTitle">
       <div class="lhead">
         <h2 id="listTitle">What players say</h2>
-        <a href="https://github.com/Xiterog/flerix-client/issues" target="_blank" rel="noopener">ALL ON GITHUB →</a>
+        <a id="revSource" href="https://github.com/Xiterog/flerix-client/issues" target="_blank" rel="noopener">ALL ON GITHUB →</a>
       </div>
       <div class="reviews" id="revList"></div>
       <div class="empty" id="revEmpty">Loading reviews…</div>

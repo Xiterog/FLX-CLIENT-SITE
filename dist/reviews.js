@@ -1,14 +1,28 @@
 // Reviews for the FLX site.
-// A review is a public GitHub issue on the client repo, so there is no server and no key.
-// The page reads the issues with the public GitHub API and shows them as review cards.
+// Two sources, one page:
+//  1. Appwrite (no account for the player) - used when the project id is set below.
+//  2. GitHub issues on the client repo - used until then, so the page is never empty.
+const APPWRITE = {
+  endpoint: 'https://cloud.appwrite.io/v1',
+  project: 'YOUR-PROJECT-ID', // Appwrite console -> your project -> Settings -> Project ID
+  database: 'flx',
+  table: 'reviews',
+};
 const REPO = 'Xiterog/flerix-client';
-const LIST_URL = `https://api.github.com/repos/${REPO}/issues?state=open&per_page=50&sort=created&direction=desc`;
-const NEW_URL = `https://github.com/${REPO}/issues/new`;
+const GITHUB_LIST = `https://api.github.com/repos/${REPO}/issues?state=open&per_page=50&sort=created&direction=desc`;
+const GITHUB_NEW = `https://github.com/${REPO}/issues/new`;
 
+const live = !APPWRITE.project.includes('YOUR-');
 const $ = id => document.getElementById(id);
 const list = $('revList'), empty = $('revEmpty'), form = $('revForm'), msg = $('revMsg');
-const countEl = $('revCount'), avgEl = $('revAvg');
+const countEl = $('revCount'), avgEl = $('revAvg'), note = $('revNote'), sendBtn = $('revSend');
 let rating = 0;
+// Appwrite has two API names for the same rows. The page tries the new one, then the old one.
+const P = {
+  tables: `${APPWRITE.endpoint}/tablesdb/${APPWRITE.database}/tables/${APPWRITE.table}/rows`,
+  docs: `${APPWRITE.endpoint}/databases/${APPWRITE.database}/collections/${APPWRITE.table}/documents`,
+};
+let style = null;
 
 /* ---------- stars in a card ---------- */
 function stars(value) {
@@ -22,16 +36,6 @@ function stars(value) {
     box.append(s);
   }
   return box;
-}
-
-/* ---------- one issue -> one review ---------- */
-function parse(issue) {
-  const body = issue.body || '';
-  const r = Number((body.match(/Rating:\s*([1-5])\s*\/\s*5/) || [])[1]) || 0;
-  const name = ((body.match(/Name:\s*(.+)/) || [])[1] || issue.user.login).trim().slice(0, 40);
-  const cut = body.search(/\r?\n\r?\n/);
-  const text = (cut > -1 ? body.slice(cut + 2) : body.replace(/^.*$/gm, '')).trim().slice(0, 600);
-  return {name, rating: r, text, date: issue.created_at, url: issue.html_url};
 }
 
 /* ---------- show the reviews ---------- */
@@ -52,12 +56,15 @@ function render(rows) {
     b.textContent = row.name;
     const d = document.createElement('span');
     d.textContent = new Date(row.date).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'});
-    const a = document.createElement('a');
-    a.href = row.url;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    a.textContent = 'GITHUB';
-    who.append(b, d, a);
+    who.append(b, d);
+    if (row.url) {
+      const a = document.createElement('a');
+      a.href = row.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = 'GITHUB';
+      who.append(a);
+    }
     const q = document.createElement('p');
     q.className = 'text';
     q.textContent = row.text;
@@ -69,20 +76,52 @@ function render(rows) {
   avgEl.textContent = rated.length ? (rated.reduce((a, r) => a + r.rating, 0) / rated.length).toFixed(1) : '—';
 }
 
+function fail(text) {
+  empty.hidden = false;
+  empty.textContent = text;
+  countEl.textContent = '—';
+  avgEl.textContent = '—';
+}
+
+/* ---------- read from Appwrite ---------- */
+async function readAppwrite() {
+  const q = '&' + new URLSearchParams([['queries[]', 'limit(50)'], ['queries[]', 'orderDesc("$createdAt")']]);
+  const get = url => fetch(url + q, {headers: {'X-Appwrite-Project': APPWRITE.project}});
+  let res = await get(P.tables);
+  if (res.status === 404) { style = 'docs'; res = await get(P.docs); }
+  if (!res.ok) throw new Error(res.status);
+  style = style || 'tables';
+  const data = await res.json();
+  return (data.rows || data.documents || []).map(d => ({
+    name: d.name, rating: Number(d.rating), text: d.body, date: d.$createdAt, url: null,
+  })).filter(r => r.text);
+}
+
+/* ---------- read from GitHub ---------- */
+function fromIssue(issue) {
+  const body = issue.body || '';
+  const r = Number((body.match(/Rating:\s*([1-5])\s*\/\s*5/) || [])[1]) || 0;
+  const name = ((body.match(/Name:\s*(.+)/) || [])[1] || issue.user.login).trim().slice(0, 40);
+  const cut = body.search(/\r?\n\r?\n/);
+  const text = (cut > -1 ? body.slice(cut + 2) : '').trim().slice(0, 600);
+  return {name, rating: r, text, date: issue.created_at, url: issue.html_url};
+}
+
+async function readGitHub() {
+  const res = await fetch(GITHUB_LIST, {headers: {Accept: 'application/vnd.github+json'}});
+  if (!res.ok) throw new Error(res.status);
+  const issues = await res.json();
+  return issues
+    .filter(i => !i.pull_request && /^review\b/i.test(i.title || ''))
+    .map(fromIssue)
+    .filter(r => r.text.length > 2);
+}
+
 async function load() {
   try {
-    const res = await fetch(LIST_URL, {headers: {Accept: 'application/vnd.github+json'}});
-    if (!res.ok) throw new Error(res.status);
-    const issues = await res.json();
-    render(issues
-      .filter(i => !i.pull_request && /^review\b/i.test(i.title || ''))
-      .map(parse)
-      .filter(r => r.text.length > 2));
+    render(live ? await readAppwrite() : await readGitHub());
   } catch (e) {
-    empty.hidden = false;
-    empty.textContent = 'Reviews cannot load right now. Try again later.';
-    countEl.textContent = '—';
-    avgEl.textContent = '—';
+    fail('Reviews cannot load right now. Try again later.');
   }
 }
 
@@ -108,21 +147,55 @@ for (let i = 1; i <= 5; i++) {
 }
 
 /* ---------- send a review ---------- */
-form.addEventListener('submit', e => {
+form.addEventListener('submit', async e => {
   e.preventDefault();
   const name = $('revName').value.trim().replace(/\s+/g, ' ');
   const text = $('revText').value.trim();
   if (!rating) return say('Pick a star rating first.');
   if (name.length < 2) return say('Write your name.');
   if (text.length < 5) return say('Write a few words about the client.');
-  const title = `Review: ${name}`;
-  const body = `Rating: ${rating}/5\nName: ${name}\n\n${text}`;
-  const url = `${NEW_URL}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+  if (!live) return openGitHub(name, text);
+
+  sendBtn.disabled = true;
+  say('Sending…');
+  try {
+    const body = JSON.stringify({data: {name, rating, body: text}});
+    const post = url => fetch(url, {
+      method: 'POST',
+      headers: {'X-Appwrite-Project': APPWRITE.project, 'Content-Type': 'application/json'},
+      body,
+    });
+    let res = await post(style === 'docs' ? P.docs : P.tables);
+    if (res.status === 404 && style !== 'docs') res = await post(P.docs);
+    if (!res.ok) throw new Error(res.status);
+    form.reset();
+    rating = 0;
+    [...picker.children].forEach(el => { el.classList.remove('on'); el.setAttribute('aria-pressed', 'false'); });
+    say('Thank you. Your review is on the page.');
+    await load();
+  } catch (err) {
+    say('Could not send your review. Try again in a moment.');
+  } finally {
+    sendBtn.disabled = false;
+  }
+});
+
+function openGitHub(name, text) {
+  const url = `${GITHUB_NEW}?title=${encodeURIComponent(`Review: ${name}`)}` +
+    `&body=${encodeURIComponent(`Rating: ${rating}/5\nName: ${name}\n\n${text}`)}`;
   const win = window.open(url, '_blank', 'noopener');
   if (!win) return say('Turn on pop-ups for this site, then send the review again.');
   say('GitHub opened in a new tab. Press “Submit new issue” there.');
-});
+}
 
 function say(text) { msg.textContent = text; }
+
+if (live) {
+  note.textContent = 'Your review is public. No account and no sign-in.';
+  $('revSource').hidden = true;
+} else {
+  note.innerHTML = 'No account is needed once the review database is connected. Until then the review opens on GitHub, and you need a free GitHub account.';
+  $('revSource').textContent = 'ALL ON GITHUB →';
+}
 
 load();
