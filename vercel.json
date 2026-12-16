@@ -1,7 +1,12 @@
 {
-  "cleanUrls": true,
+  "cleanUrls": false,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/googleb9bdbeec797c5e57.html", "destination": "/googleb9bdbeec797c5e57" }
+    { "source": "/hud", "destination": "/hud.html" },
+    { "source": "/cosmetics", "destination": "/cosmetics.html" },
+    { "source": "/reviews", "destination": "/reviews.html" },
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/security", "destination": "/security.html" },
+    { "source": "/terms", "destination": "/terms.html" }
   ]
 }
