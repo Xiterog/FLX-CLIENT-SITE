@@ -1,6 +1,20 @@
 {
   "cleanUrls": false,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "destination": "https://flerix.cc/:path*",
+      "permanent": true,
+      "has": [{ "type": "host", "value": "client.flerix.cc" }]
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://flerix.cc/:path*",
+      "permanent": true,
+      "has": [{ "type": "host", "value": "www.flerix.cc" }]
+    }
+  ],
   "rewrites": [
     { "source": "/hud", "destination": "/hud.html" },
     { "source": "/cosmetics", "destination": "/cosmetics.html" },
@@ -8,5 +22,19 @@
     { "source": "/privacy", "destination": "/privacy.html" },
     { "source": "/security", "destination": "/security.html" },
     { "source": "/terms", "destination": "/terms.html" }
+  ],
+  "headers": [
+    {
+      "source": "/images/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/(.*).js",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/(.*).css",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
   ]
 }
