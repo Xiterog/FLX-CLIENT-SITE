@@ -2,7 +2,7 @@
 // Two sources, one page:
 //  1. Appwrite (no account for the player) - used when the project id is set below.
 //  2. GitHub issues on the client repo - used until then, so the page is never empty.
-// In the Appwrite console, add a Web platform with the host client.flerix.cc,
+// In the Appwrite console, add a Web platform with the host flerix.cc,
 // or the browser will block the requests. Then paste the Project ID below.
 const APPWRITE = {
   endpoint: 'https://cloud.appwrite.io/v1', // or https://<REGION>.cloud.appwrite.io/v1
