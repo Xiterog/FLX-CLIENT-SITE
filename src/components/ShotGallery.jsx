@@ -160,7 +160,7 @@ export default function ShotGallery() {
               type="button"
               className="shot"
               data-reveal="zoom"
-              style={{ '--delay': `${Math.min(index, 9) * 70}ms` }}
+              style={{ '--delay': `${Math.min(index, 9) * 90}ms` }}
               onClick={() => setOpen(index)}
               aria-label={`Open screenshot: ${item.title}`}
             >

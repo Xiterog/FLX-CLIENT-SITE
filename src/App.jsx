@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
 import FeatureSlider from './components/FeatureSlider.jsx';
@@ -79,10 +79,11 @@ function Footer() {
 }
 
 export default function App() {
+  const progressRef = useRef(null);
+
   useEffect(() => {
     const nodes = Array.from(document.querySelectorAll('[data-reveal]'));
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || !('IntersectionObserver' in window)) {
+    if (!('IntersectionObserver' in window)) {
       nodes.forEach((node) => node.classList.add('is-visible'));
       return undefined;
     }
@@ -96,7 +97,7 @@ export default function App() {
           }
         });
       },
-      { rootMargin: '0px 0px -10% 0px', threshold: 0.08 },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
     );
 
     nodes.forEach((node) => observer.observe(node));
@@ -106,11 +107,18 @@ export default function App() {
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const nodes = Array.from(document.querySelectorAll('[data-parallax]'));
-    if (reduced || !nodes.length) return undefined;
+    const bar = progressRef.current;
+    if (reduced || (!nodes.length && !bar)) return undefined;
 
     let frame = 0;
     const update = () => {
       frame = 0;
+      if (bar) {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        bar.style.transform = `scaleX(${progress.toFixed(4)})`;
+      }
+      if (!nodes.length) return;
       const viewport = window.innerHeight;
       nodes.forEach((node) => {
         const rect = node.getBoundingClientRect();
@@ -136,6 +144,7 @@ export default function App() {
 
   return (
     <>
+      <div ref={progressRef} className="scroll-progress" aria-hidden="true" />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
