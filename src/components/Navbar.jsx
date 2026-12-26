@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import Logo from './Logo.jsx';
-import { ArrowRight, CloseIcon, MenuIcon } from './Icons.jsx';
+import { ArrowRight, CloseIcon, DownloadIcon, MenuIcon } from './Icons.jsx';
+import { DOWNLOAD_LABEL, DOWNLOAD_URL } from '../config.js';
 
 const LINKS = [
   { label: 'Features', href: '#features' },
@@ -63,9 +64,14 @@ export default function Navbar() {
           </nav>
 
           <div className="site-header__actions">
-            <a className="btn btn--primary btn--nav" href="#features">
-              <ArrowRight size={16} />
-              <span>Explore features</span>
+            <a
+              className="btn btn--primary btn--nav"
+              href={DOWNLOAD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <DownloadIcon size={16} />
+              <span>{DOWNLOAD_LABEL}</span>
             </a>
             <button
               type="button"
@@ -93,9 +99,16 @@ export default function Navbar() {
             </a>
           ))}
         </nav>
-        <a className="btn btn--primary btn--wide" href="#features" onClick={close} tabIndex={open ? 0 : -1}>
-          <ArrowRight size={18} />
-          <span>Explore features</span>
+        <a
+          className="btn btn--primary btn--wide"
+          href={DOWNLOAD_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={close}
+          tabIndex={open ? 0 : -1}
+        >
+          <DownloadIcon size={18} />
+          <span>{DOWNLOAD_LABEL}</span>
         </a>
         <p className="mobile-menu__note">Open beta · Windows, macOS and Linux</p>
       </div>

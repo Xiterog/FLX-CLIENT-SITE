@@ -4,12 +4,13 @@ import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion.js';
 import {
   ArrowDown,
   ArrowRight,
+  DownloadIcon,
   Pause,
   Play,
   RotateIcon,
   Sparkle,
-  Star,
 } from './Icons.jsx';
+import { DOWNLOAD_LABEL, DOWNLOAD_URL } from '../config.js';
 
 const VIEW_TABS = [
   { id: 'iso', label: 'Iso' },
@@ -19,30 +20,6 @@ const VIEW_TABS = [
 ];
 
 const FPS_BARS = [34, 46, 40, 58, 52, 66, 62, 74, 68, 86, 80, 96, 90, 100];
-
-const FACES = [
-  { skin: '#e8c7a0', hair: '#3a2115', shirt: '#b98055' },
-  { skin: '#f0d8ba', hair: '#6b4226', shirt: '#8f5d3c' },
-  { skin: '#d9b68c', hair: '#2c1a11', shirt: '#c8915f' },
-];
-
-function MiniFace({ skin, hair, shirt }) {
-  return (
-    <svg viewBox="0 0 8 8" shapeRendering="crispEdges" aria-hidden="true">
-      <rect width="8" height="8" fill={skin} />
-      <rect width="8" height="2" fill={hair} />
-      <rect y="2" width="1.3" height="2" fill={hair} />
-      <rect x="6.7" y="2" width="1.3" height="2" fill={hair} />
-      <rect x="1.4" y="2" width="1.6" height="1.5" fill={hair} />
-      <rect x="4.6" y="2" width="1.6" height="1.5" fill={hair} />
-      <rect x="1.8" y="4" width="1.3" height="1.2" fill="#2b1910" />
-      <rect x="4.9" y="4" width="1.3" height="1.2" fill="#2b1910" />
-      <rect x="3.3" y="5.4" width="1.4" height="0.7" fill="#a2704e" />
-      <rect y="6.4" width="8" height="1.6" fill={shirt} />
-      <rect x="3.2" y="6.4" width="1.6" height="1.6" fill={skin} />
-    </svg>
-  );
-}
 
 function SceneStage({ view, autoRotate, onUserStart }) {
   const mountRef = useRef(null);
@@ -132,9 +109,14 @@ export default function Hero() {
           </p>
 
           <div className="hero__actions">
-            <a className="btn btn--primary" href="#features">
-              <ArrowDown size={18} />
-              <span>Explore features</span>
+            <a
+              className="btn btn--primary"
+              href={DOWNLOAD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <DownloadIcon size={18} />
+              <span>{DOWNLOAD_LABEL}</span>
             </a>
             <a className="btn btn--ghost" href="#features">
               Explore features
@@ -148,27 +130,6 @@ export default function Hero() {
             <li>Free in open beta</li>
           </ul>
 
-          <div className="hero__proof">
-            <div className="avatar-stack" aria-hidden="true">
-              {FACES.map((face, i) => (
-                <span className="avatar-stack__item" key={i}>
-                  <MiniFace {...face} />
-                </span>
-              ))}
-              <span className="avatar-stack__more">+</span>
-            </div>
-            <div>
-              <div className="hero__stars" aria-label="Rated 4.9 out of 5">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} size={13} />
-                ))}
-                <span>4.9</span>
-              </div>
-              <p>
-                Loved by <strong>128,000+</strong> players.
-              </p>
-            </div>
-          </div>
         </div>
 
         <div className="hero__visual">
