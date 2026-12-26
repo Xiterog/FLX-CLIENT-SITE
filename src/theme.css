@@ -2706,3 +2706,48 @@ body {
     transform: none;
   }
 }
+
+/* ---------- Hero modules GUI shot ---------- */
+
+.stage.stage--gui {
+  aspect-ratio: auto;
+  background: #08080a;
+}
+
+.stage--gui::before,
+.stage--gui::after {
+  display: none;
+}
+
+.stage__gui {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+}
+
+.stage__gui img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.stage__gui-label {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(8, 8, 10, 0.72);
+  color: #f4f1ea;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
