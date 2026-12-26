@@ -184,7 +184,8 @@ export default function FpsCompare() {
     <article
       ref={rootRef}
       className="fpsx"
-      data-reveal
+      data-reveal="zoom"
+      style={{ '--delay': '180ms' }}
       data-ready={inView ? '' : undefined}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={(event) => {

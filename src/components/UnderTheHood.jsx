@@ -20,7 +20,7 @@ function StatsCard() {
   const [ref, inView] = useInView();
 
   return (
-    <aside ref={ref} className="stats-card" data-reveal style={{ '--delay': '120ms' }}>
+    <aside ref={ref} className="stats-card" data-reveal="right" style={{ '--delay': '120ms' }}>
       <div className="stats-card__head">
         <span className="stats-card__eyebrow">
           <Sparkle size={14} />

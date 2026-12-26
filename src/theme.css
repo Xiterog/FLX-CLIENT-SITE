@@ -2751,3 +2751,129 @@ body {
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
+
+/* ---------- Scroll reveal and image animations ---------- */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0);
+  transition:
+    opacity 0.75s var(--ease) var(--delay, 0ms),
+    transform 0.95s var(--ease) var(--delay, 0ms);
+}
+
+[data-reveal='left'] {
+  transform: translate3d(-48px, 0, 0);
+}
+
+[data-reveal='right'] {
+  transform: translate3d(48px, 0, 0);
+}
+
+[data-reveal='zoom'] {
+  transform: translate3d(0, 26px, 0) scale(0.93);
+}
+
+[data-reveal='fade'] {
+  transform: none;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+[data-parallax] {
+  translate: 0 var(--parallax, 0px);
+}
+
+/* Screenshots zoom out inside their frame as they enter the screen. */
+.shot[data-reveal] .shot__media img {
+  transform: scale(1.18);
+  transition: transform 1.25s var(--ease) var(--delay, 0ms);
+}
+
+.shot[data-reveal].is-visible .shot__media img {
+  transform: scale(1);
+}
+
+.shot[data-reveal].is-visible:hover .shot__media img {
+  transform: scale(1.04);
+  transition: transform 0.5s var(--ease);
+}
+
+/* Feature slide: the copy and the picture animate in when the slide turns active. */
+@keyframes flxSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes flxVisualIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.slide-card.is-active .slide-card__copy > * {
+  animation: flxSlideIn 0.7s var(--ease) both;
+}
+
+.slide-card.is-active .slide-card__copy > *:nth-child(1) {
+  animation-delay: 0.06s;
+}
+
+.slide-card.is-active .slide-card__copy > *:nth-child(2) {
+  animation-delay: 0.13s;
+}
+
+.slide-card.is-active .slide-card__copy > *:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.slide-card.is-active .slide-card__copy > *:nth-child(4) {
+  animation-delay: 0.27s;
+}
+
+.slide-card.is-active .slide-card__visual {
+  animation: flxVisualIn 0.9s var(--ease) 0.12s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-reveal='left'],
+  [data-reveal='right'],
+  [data-reveal='zoom'],
+  [data-reveal='fade'] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  [data-parallax] {
+    translate: none !important;
+  }
+
+  .shot[data-reveal] .shot__media img,
+  .shot[data-reveal].is-visible .shot__media img {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .slide-card.is-active .slide-card__copy > *,
+  .slide-card.is-active .slide-card__visual {
+    animation: none !important;
+  }
+}

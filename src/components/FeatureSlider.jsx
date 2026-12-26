@@ -408,7 +408,7 @@ export default function FeatureSlider() {
 
         <div
           className="slider-shell"
-          data-reveal
+          data-reveal="zoom"
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
           onFocusCapture={handleFocus}

@@ -59,7 +59,7 @@ export default function Hero() {
         </div>
 
         <div className="hero__visual">
-          <div className="stage stage--gui">
+          <div className="stage stage--gui" data-parallax="0.05">
             <figure className="stage__gui">
               <img
                 src="/shots/modules-ui.webp"

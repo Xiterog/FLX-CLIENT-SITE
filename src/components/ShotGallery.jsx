@@ -153,12 +153,14 @@ export default function ShotGallery() {
           </p>
         </div>
 
-        <div className="gallery__grid" data-reveal style={{ '--delay': '100ms' }}>
+        <div className="gallery__grid">
           {SHOTS.map((item, index) => (
             <button
               key={item.src}
               type="button"
               className="shot"
+              data-reveal="zoom"
+              style={{ '--delay': `${Math.min(index, 9) * 70}ms` }}
               onClick={() => setOpen(index)}
               aria-label={`Open screenshot: ${item.title}`}
             >

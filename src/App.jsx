@@ -41,7 +41,7 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="container footer__grid">
-        <div className="footer__brand">
+        <div className="footer__brand" data-reveal="left">
           <a href="#top" aria-label="FLX Client — back to top">
             <Logo />
           </a>
@@ -52,19 +52,19 @@ function Footer() {
           </p>
         </div>
 
-        <nav className="footer__nav" aria-label="Footer">
+        <nav className="footer__nav" aria-label="Footer" data-reveal style={{ '--delay': '90ms' }}>
           <span className="footer__nav-title">Explore</span>
           <a href="#features">Features</a>
           <a href="#gallery">Screenshots</a>
           <a href="#hud">HUD editor</a>
         </nav>
 
-        <div className="footer__note">
+        <div className="footer__note" data-reveal style={{ '--delay': '180ms' }}>
           <span className="footer__nav-title">A small promise</span>
           <p>No ads. No telemetry. No pay-to-win. Just a faster way to play.</p>
         </div>
 
-        <a className="footer__top" href="#top">
+        <a className="footer__top" href="#top" data-reveal="fade" style={{ '--delay': '240ms' }}>
           Back to top
           <ArrowUp size={17} />
         </a>
@@ -81,7 +81,8 @@ function Footer() {
 export default function App() {
   useEffect(() => {
     const nodes = Array.from(document.querySelectorAll('[data-reveal]'));
-    if (!('IntersectionObserver' in window)) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !('IntersectionObserver' in window)) {
       nodes.forEach((node) => node.classList.add('is-visible'));
       return undefined;
     }
@@ -95,11 +96,42 @@ export default function App() {
           }
         });
       },
-      { rootMargin: '0px 0px -7% 0px', threshold: 0.06 },
+      { rootMargin: '0px 0px -10% 0px', threshold: 0.08 },
     );
 
     nodes.forEach((node) => observer.observe(node));
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const nodes = Array.from(document.querySelectorAll('[data-parallax]'));
+    if (reduced || !nodes.length) return undefined;
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const viewport = window.innerHeight;
+      nodes.forEach((node) => {
+        const rect = node.getBoundingClientRect();
+        if (rect.bottom < -120 || rect.top > viewport + 120) return;
+        const speed = parseFloat(node.dataset.parallax) || 0.06;
+        const middle = rect.top + rect.height / 2 - viewport / 2;
+        node.style.setProperty('--parallax', `${(-middle * speed).toFixed(1)}px`);
+      });
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   return (

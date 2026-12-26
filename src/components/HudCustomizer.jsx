@@ -94,7 +94,7 @@ export default function HudCustomizer() {
   };
 
   return (
-    <article className="hud-card" data-reveal>
+    <article className="hud-card" data-reveal="left">
       <div className="hud-copy">
         <span className="eyebrow eyebrow--light">
           <span className="eyebrow__num">Live demo</span>
