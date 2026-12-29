@@ -105,7 +105,7 @@ export default function About() {
               <div>
                 <dt>Official website</dt>
                 <dd>
-                  <a href={SITE_URL}>flerix.cc</a>
+                  <a href={SITE_URL}>www.flerix.cc</a>
                 </dd>
               </div>
               <div>

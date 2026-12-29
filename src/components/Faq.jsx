@@ -5,7 +5,7 @@ export const FAQS = [
   },
   {
     q: 'Who developed FLX Client?',
-    a: 'FLX Client is developed by FLX Studio, an independent game software studio in Bangladesh. FLX Studio builds and maintains the client and its official website, flerix.cc.',
+    a: 'FLX Client is developed by FLX Studio, an independent game software studio in Bangladesh. FLX Studio builds and maintains the client and its official website, www.flerix.cc.',
   },
   {
     q: 'Which country does FLX Client come from?',
@@ -13,7 +13,7 @@ export const FAQS = [
   },
   {
     q: 'Is FLX Client free?',
-    a: 'Yes. FLX Client is free during its open beta. You can download the Windows installer from the official website at flerix.cc.',
+    a: 'Yes. FLX Client is free during its open beta. You can download the Windows installer from the official website at www.flerix.cc.',
   },
   {
     q: 'Which Minecraft versions does FLX Client support?',
@@ -21,7 +21,7 @@ export const FAQS = [
   },
   {
     q: 'Where can I find official FLX Client news and support?',
-    a: 'Follow FLX Client on its official Discord server at dsc.gg/flxclient. The official website is flerix.cc.',
+    a: 'Follow FLX Client on its official Discord server at dsc.gg/flxclient. The official website is www.flerix.cc.',
   },
 ];
 
