@@ -2993,6 +2993,11 @@ body {
 
 /* ---------- About FLX Client ---------- */
 
+#about,
+#faq {
+  scroll-margin-top: 80px;
+}
+
 .about {
   padding: 112px 0 88px;
   border-top: 1px solid var(--border);
