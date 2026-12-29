@@ -10,7 +10,11 @@ import App from './App.jsx';
 import './styles.css';
 import './theme.css';
 
-createRoot(document.getElementById('root')).render(
+const container = document.getElementById('root');
+// Remove the static brand content in index.html before the app mounts.
+container.replaceChildren();
+
+createRoot(container).render(
   <StrictMode>
     <App />
   </StrictMode>,
