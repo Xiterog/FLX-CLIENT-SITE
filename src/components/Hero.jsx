@@ -35,6 +35,11 @@ export default function Hero() {
             style, and frame rates that keep up with your reflexes.
           </p>
 
+          <p className="hero__tagline">
+            <span className="hero__tagline-mark" aria-hidden="true" />
+            Made in Bangladesh. Built for Minecraft Players Worldwide.
+          </p>
+
           <div className="hero__actions">
             <a
               className="btn btn--primary"
@@ -52,6 +57,7 @@ export default function Hero() {
           </div>
 
           <ul className="hero__meta" aria-label="Client details">
+            <li>By FLX Studio · Bangladesh</li>
             <li>Windows · macOS · Linux</li>
             <li>Minecraft 1.8.9 – 1.21.4</li>
             <li>Free in open beta</li>

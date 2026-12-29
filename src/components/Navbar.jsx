@@ -7,6 +7,8 @@ const LINKS = [
   { label: 'Features', href: '#features' },
   { label: 'Screenshots', href: '#gallery' },
   { label: 'HUD editor', href: '#hud' },
+  { label: 'About', href: '#about' },
+  { label: 'FAQ', href: '#faq' },
 ];
 
 export default function Navbar() {

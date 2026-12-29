@@ -4,7 +4,10 @@ import Hero from './components/Hero.jsx';
 import FeatureSlider from './components/FeatureSlider.jsx';
 import ShotGallery from './components/ShotGallery.jsx';
 import UnderTheHood from './components/UnderTheHood.jsx';
+import About from './components/About.jsx';
+import Faq from './components/Faq.jsx';
 import Logo from './components/Logo.jsx';
+import { DISCORD_URL, TAGLINE } from './config.js';
 import { ArrowUp, PixelStar } from './components/Icons.jsx';
 
 const MARQUEE_ITEMS = [
@@ -46,9 +49,9 @@ function Footer() {
             <Logo />
           </a>
           <p>
-            Minecraft, but sharper.
+            FLX Client is a Minecraft client and launcher by FLX Studio.
             <br />
-            Built for players who care about every frame.
+            {TAGLINE}
           </p>
         </div>
 
@@ -57,6 +60,11 @@ function Footer() {
           <a href="#features">Features</a>
           <a href="#gallery">Screenshots</a>
           <a href="#hud">HUD editor</a>
+          <a href="#about">About</a>
+          <a href="#faq">FAQ</a>
+          <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
+            Official Discord
+          </a>
         </nav>
 
         <div className="footer__note" data-reveal style={{ '--delay': '180ms' }}>
@@ -71,7 +79,7 @@ function Footer() {
       </div>
 
       <div className="container footer__bottom">
-        <span>© 2026 FLX Client. All rights reserved.</span>
+        <span>© 2026 FLX Client · Developed by FLX Studio in Bangladesh.</span>
         <span>Not affiliated with Mojang Studios or Microsoft.</span>
       </div>
     </footer>
@@ -155,6 +163,8 @@ export default function App() {
         <FeatureSlider />
         <ShotGallery />
         <UnderTheHood />
+        <About />
+        <Faq />
       </main>
       <Footer />
     </>

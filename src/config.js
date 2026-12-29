@@ -1,2 +1,9 @@
-export const DOWNLOAD_URL = '/download';
+export const DOWNLOAD_URL =
+  'https://github.com/Xiterog/flerix-client/releases/download/v1.1.6/FLERIX-CLIENT-1.1.6-x64.exe';
+
 export const DOWNLOAD_LABEL = 'Download for Windows';
+
+export const SITE_URL = 'https://flerix.cc/';
+export const DISCORD_URL = 'https://dsc.gg/flxclient';
+export const GITHUB_URL = 'https://github.com/Xiterog/flerix-client';
+export const TAGLINE = 'Made in Bangladesh. Built for Minecraft Players Worldwide.';
