@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cosmetics | FLX Client</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0f1013;color:#f4f5fa;font:14px/1.5 system-ui}header,main{width:min(1220px,94%);margin:auto}header,.row,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{height:74px;border-bottom:1px solid #2a2d33}b.logo{font:italic 1000 24px system-ui;letter-spacing:-2px;color:#84efca}.grow{flex:1}h1{font-size:clamp(28px,4vw,39px);letter-spacing:-1.6px;margin:0}h2{margin:0}p,small,dim{color:#abb0bd}p{margin:4px 0 10px}small{font-size:12px}.intro{margin:36px 0 28px}button,a,input,select{border-radius:9px;font:inherit;color:inherit;border:1px solid #33363e;background:#1d1f25;padding:10px 14px;text-decoration:none;min-width:0}button,a{cursor:pointer;font-weight:600}button:hover,a:hover{border-color:#94eccd}button.primary,button.active{background:#81efc9;color:#092e24;border-color:transparent}.tabs{display:flex;gap:7px;overflow:auto;padding:18px 0}.tabs button{white-space:nowrap;padding:8px 15px}.tabs button:not(.active){background:transparent;color:#b9beca}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(176px,46%),1fr));gap:14px;padding:6px 0 44px}article{background:#191b20;border:1px solid #2c2e35;overflow:hidden;border-radius:15px}article:hover{border-color:#50555f}figure{margin:0;display:grid;place-items:center;height:152px;background:radial-gradient(ellipse at 50% 65%,#353841,#22242c 75%)}canvas{image-rendering:pixelated;max-width:100%;object-fit:contain}article section{padding:13px 14px}article strong{display:block;overflow-wrap:anywhere;min-height:44px}footer{border-top:1px solid #30323b;padding-top:10px;margin-top:9px;color:#86e6c3}footer button{padding:4px 11px;color:white;font-size:12px}dialog{width:min(94%,490px);color:inherit;background:#191b20;border-radius:18px;border:1px solid #3d414a;padding:24px}dialog::backdrop{background:#030409bf}label{display:grid;gap:5px;margin:13px 0;color:#c9ccd6}input,select{color:white;background:#111217}#message,.danger{color:#ffaba7}#stage{background:#292d36;display:block;margin:auto}hr{border:0;border-top:1px solid #353841;margin:20px 0}#note{color:#89edce}button:disabled{opacity:.45}summary{cursor:pointer;margin:14px 0}#token{overflow-wrap:anywhere} [hidden]{display:none!important}@media(max-width:600px){.grid{gap:8px}article section{padding:10px}header{height:auto;padding:14px 0}input{max-width:100%}figure{height:135px}.intro{margin:22px 0}}
+#online{color:#8cf3d3;background:#162d27;border-radius:99px;padding:6px 12px}#online:before{content:"● ";font-size:10px}#merchantPanel{max-width:560px;margin:16px auto;border:1px solid #414552;padding:18px;border-radius:16px;background:#181b20}fieldset{border:0;padding:0}#prices input{width:115px}#prices{gap:8px}footer span{font-size:12px;min-width:70px}#eligible{accent-color:#89eac3}#feedback,#result{color:#ffc38e}#providerHelp{overflow-wrap:anywhere}dialog{max-height:90vh;overflow:auto}#displayPrice{font-weight:bold;color:#80efcd}body{background:#0a0a0b;color:#f4f1ea}header,main{width:min(1270px,92%)}header a, .foot a{padding:0;background:none;border:none;color:#eeeae4;font:600 12px monospace;letter-spacing:1px}header a:first-child{font:900 22px system-ui;letter-spacing:-1px}header svg{width:22px;fill:currentColor;margin-right:7px}h1{font-size:clamp(44px,7vw,86px);line-height:1.15;letter-spacing:-.06em;font-weight:600}#summary,.eyebrow{font:12px monospace;color:#aba9a5;letter-spacing:.04em}.intro{margin:44px 0 26px}.foot{padding:24px 0 58px;border-top:1px solid #313131}.foot a{color:#aaa}.grid{grid-template-columns:repeat(auto-fill,minmax(min(203px,45%),1fr))}article{background:#141415;border-color:#29292a}figure{background:radial-gradient(ellipse at 50% 65%,#303034,#1a1a1c)}.tabs button.active,button.primary{background:#f4f1ea;color:#111}footer{border-color:#303030}footer span{min-width:100px;line-height:1.6}#help{max-width:334px;font-size:13px}#note{margin:6px 0}#note:empty{display:none}#online{white-space:nowrap}@media(max-width:630px){header{gap:8px}header a{font-size:10px}.intro{margin:28px 0 16px}}
+article footer{flex-wrap:wrap;gap:8px}article footer a.discord{display:block;text-align:center;flex:1 0 100%;background:#5865f2;color:white;padding:9px 6px;border-radius:8px;font:600 14px system-ui;text-decoration:none}article footer a.discord:hover{background:#4752c4}article footer a.discord:focus-visible{outline:2px solid white;outline-offset:2px}.bd-store,.bd-live{box-sizing:border-box;color:#f3f8f7;text-align:left;font-family:inherit}
+.bd-store{scroll-margin-top:88px;padding:22px 0}
+.bd-heading{display:flex;align-items:center;gap:13px}
+.bd-heading i{display:grid;place-items:center;background:#007354;border-radius:3px;width:34px;height:22px;flex:none}
+.bd-heading i:after{content:'';background:#f52d47;border-radius:50%;width:13px;height:13px;margin-right:3px}
+.bd-store .bd-heading h2{font-size:clamp(21px,2.6vw,36px);line-height:1.2;font-weight:700;letter-spacing:-.035em;margin:0;color:inherit}
+.bd-store>p,.bd-live p{font-size:14px;line-height:1.55;color:#acbdc2;margin:10px 0 20px}
+.bd-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.bd-store button.bd-product{display:block;padding:0;text-align:left;background:#11191e;border:1px solid #ffffff21;border-radius:15px;color:inherit;cursor:zoom-in;overflow:hidden;height:auto;transition:border-color .2s,transform .2s}
+.bd-product img,.bd-lightbox img{display:block;width:100%;height:auto}
+.bd-product>span{display:grid;grid-template-columns:1fr auto;gap:4px;padding:14px;align-items:center}
+.bd-product strong{font-size:15px;white-space:normal}
+.bd-product small{grid-row:2;color:#abb9c0}
+.bd-product b{grid-column:2;grid-row:1/3;border-radius:16px;background:#12372e;color:#83f5b8;padding:5px 10px;font-size:12px}
+.bd-store button.bd-product:hover{transform:translateY(-2px);border-color:#5ad9ab}
+.bd-store dialog.bd-lightbox{position:fixed;inset:0;margin:auto;padding:0;width:min(90vw,118vh,1060px);max-height:94vh;max-width:94vw;background:#10191d;color:white;border:1px solid #ffffff26;border-radius:16px;overflow:auto}
+.bd-lightbox::backdrop{background:#030608dd}
+.bd-store dialog.bd-lightbox>div{display:block;position:relative;padding:0}
+.bd-lightbox p{padding:14px;margin:0}
+.bd-lightbox button{position:absolute;right:12px;top:12px;font-size:24px;border-radius:50%;width:36px;height:36px;background:#0a131b;color:white;cursor:pointer;border:1px solid #ffffff36}
+.bd-live{display:flex;gap:16px;align-items:center;padding:18px;border:1px solid #88fdd828;border-radius:16px;background:linear-gradient(105deg,#142d29,#11191f 78%);flex:none}
+.bd-live img{height:56px;width:56px;object-fit:contain;border-radius:10px;image-rendering:pixelated}
+.bd-live>div{flex:1;min-width:0}
+.bd-live strong{font-size:18px;margin-right:12px}
+.bd-live span{display:inline-block;font-size:12px;color:#b8c5d0}
+.bd-live span[data-state=Online]{color:#76efb7}
+.bd-live span[data-state=Offline]{color:#ffa696}
+.bd-live code{display:block;color:#b9d0ce;font-size:13px;margin-top:4px;user-select:text}
+.bd-live p{margin:5px 0 0;white-space:pre-line;overflow-wrap:anywhere;max-height:3.1em;overflow:hidden}
+.bd-live button{padding:11px 17px;border:none;border-radius:10px;color:#09241e;background:#81e9bc;font:600 14px sans-serif;cursor:pointer}
+.bd-live button:disabled{opacity:.5}
+@media(max-width:850px){.bd-products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){.bd-products{grid-template-columns:1fr}.bd-live{gap:10px;flex-wrap:wrap}.bd-live button{width:100%}}
+
+.bd-wrap{width:min(92%,1200px);margin:58px auto}.bd-wrap .bd-store{padding-top:48px}.bd-wrap .bd-store>p{margin-bottom:28px}
+</style>
+<header><a href="/" class="grow"><svg viewBox="0 0 22 18"><path d="M11 0l11 18h-6.2L11 9.6 6.2 18H0z"/></svg>FLX</a><span id="online">Checking…</span><a href="/">← SITE</a><a href="/#download">DOWNLOAD</a></header>
+<main><div class="row intro"><div class="grow"><span class="eyebrow">04 / WARDROBE</span><h1>Cosmetics</h1><p id="summary">Loading collection…</p></div><p id="help">Join our Discord to buy a cosmetic. Send the item name and your 16-character FLX code privately to staff. Free items can be equipped in-game.</p></div>
+<div class="row"><input type="search" class="grow" placeholder="Search cosmetics" id="search" aria-label="Search"><select id="filter" aria-label="Price"><option>All prices</option><option>Free</option><option>Paid</option></select><select id="sort" aria-label="Sort"><option>Category</option><option>Name</option><option>Price</option></select></div>
+<nav class="tabs"></nav><section class="bd-store" id="cosmetics"><div class="bd-heading"><i></i><h2>Bangladesh Collection</h2></div><p>All six are free in FLX 1.7.5 and later. Open Right Shift → Cosmetics and look under Back for the two capes.</p><div class="bd-products"><button class="bd-product" type="button" data-slot="4" onclick="openBD(this)"><img src="/bd/1.webp" width="1550" height="960" alt="Bangladesh Flag Cape on a player skin"><span><strong>Bangladesh Flag Cape</strong><small>Back</small><b>Free</b></span></button><button class="bd-product" type="button" data-slot="4" onclick="openBD(this)"><img src="/bd/2.webp" width="1550" height="960" alt="Shaheed Minar Cape on a player skin"><span><strong>Shaheed Minar Cape</strong><small>Back</small><b>Free</b></span></button><button class="bd-product" type="button" data-slot="2" onclick="openBD(this)"><img src="/bd/3.webp" width="1550" height="960" alt="Victory Wings on a player skin"><span><strong>Victory Wings</strong><small>Wings</small><b>Free</b></span></button><button class="bd-product" type="button" data-slot="0" onclick="openBD(this)"><img src="/bd/4.webp" width="1550" height="960" alt="Shapla Crown on a player skin"><span><strong>Shapla Crown</strong><small>Hats</small><b>Free</b></span></button><button class="bd-product" type="button" data-slot="5" onclick="openBD(this)"><img src="/bd/5.webp" width="1550" height="960" alt="Bengal Tiger on a player skin"><span><strong>Bengal Tiger</strong><small>Pets</small><b>Free</b></span></button><button class="bd-product" type="button" data-slot="6" onclick="openBD(this)"><img src="/bd/6.webp" width="1550" height="960" alt="Bangladesh Pennant on a player skin"><span><strong>Bangladesh Pennant</strong><small>Props</small><b>Free</b></span></button></div><dialog class="bd-lightbox" aria-label="Cosmetic preview"><div><img alt=""><p></p><button type="button" aria-label="Close preview" onclick="this.closest('dialog').close()">×</button></div></dialog></section><div id="note" role="status"></div><div class="grid"></div>
+<div class="row foot"><a class="grow" href="/">← FLX Client</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div></main>
+<script>
+const $=s=>document.querySelector(s),el=s=>document.getElementById(s),owner=false;
+const cats={0:"Hats",2:"Wings",3:"Capes",4:"Back",5:"Pets",6:"Props"},category=i=>Math.floor(i.id/1000);
+let items=[],active=-1,current,pixels,version=0;
+function button(text,fn){let b=document.createElement("button");b.textContent=text;b.onclick=fn;return b}
+const atlas=new Image();atlas.src="/flx-api/atlas.png";
+async function picture(i,c){
+ const ctx=c.getContext("2d"),v=c.dataset.art=String(i.id)+"."+i.rev;
+ ctx.clearRect(0,0,c.width,c.height);ctx.imageSmoothingEnabled=false;
+ try{if(!i.art){await atlas.decode();if(c.dataset.art!==v)return;let n=Math.min(c.width,c.height);ctx.drawImage(atlas,i.tile%12*80,Math.floor(i.tile/12)*80,80,80,(c.width-n)/2,(c.height-n)/2,n,n)}
+ else{let r=await fetch("/flx-api/art/"+i.id+"?v="+i.rev);if(!r.ok)return;const raw=atob(await r.text());if(c.dataset.art!==v)return;
+ let img=new ImageData(Uint8ClampedArray.from(raw,x=>x.charCodeAt(0)),160,256),tmp=document.createElement("canvas");tmp.width=160;tmp.height=256;tmp.getContext("2d").putImageData(img,0,0);
+ let n=category(i)===3?c.height*5/8:c.width;ctx.drawImage(tmp,(c.width-n)/2,0,n,c.height)}}catch{}}
+function openBD(btn){
+const modal=$(".bd-lightbox"),img=btn.querySelector("img");modal.querySelector("img").src=img.src;modal.querySelector("img").alt=img.alt;modal.querySelector("p").textContent=btn.querySelector("strong").textContent+" · Free · Cosmetics → "+btn.querySelector("small").textContent;modal.showModal()
+}
+function render(){
+ const q=el("search").value.toLowerCase(),f=el("filter").selectedIndex,s=el("sort").selectedIndex,grid=$(".grid");
+ let count=0;for(const card of document.querySelectorAll(".bd-product")){const show=f!==2&&(active<0||active===+card.dataset.slot)&&(card.textContent+" Bangladesh Collection").toLowerCase().includes(q);card.style.display=show?"block":"none";if(show)count++}
+ el("cosmetics").hidden=!count;
+ let list=items.filter(i=>(active<0||category(i)===active)&&i.name.toLowerCase().includes(q)&&(!f||!!i.price===(f===2)));
+ list.sort((a,b)=>s===1?a.name.localeCompare(b.name):s===2?a.price-b.price:category(a)-category(b)||b.id-a.id);
+ el("summary").textContent=(items.length+6)+" cosmetics  ·  "+items.filter(i=>i.price).length+" paid  ·  "+(list.length+count)+" shown";
+ grid.replaceChildren();$(".tabs").replaceChildren();
+ for(const [k,name] of [[-1,"All"],...Object.entries(cats)]){let b=button(name+"  "+(items.filter(i=>k<0||category(i)==k).length+[4,4,2,0,5,6].filter(slot=>k<0||slot==k).length),()=>{active=+k;render()});if(+k===active)b.className="active";$(".tabs").append(b)}
+ if(!count&&!list.length)grid.textContent="No matching items.";
+ for(const i of list){
+ const a=document.createElement("article");a.innerHTML="<figure><canvas width=120 height=120></canvas></figure><section><small></small><strong></strong><footer><span class=grow></span></footer></section>";
+ a.querySelector("small").textContent=cats[category(i)];a.querySelector("strong").textContent=i.name;a.querySelector("span").textContent=formatted(i);
+ if(i.price>0){const link=document.createElement("a");link.textContent="Buy on Discord";link.href="https://dsc.gg/flxclient";link.target="_blank";link.rel="noopener noreferrer";link.className="discord";link.setAttribute("aria-label","Buy "+i.name+" on Discord");a.querySelector("footer").append(link);}
+ grid.append(a);picture(i,a.querySelector("canvas"))}}
+async function load(){try{const r=await fetch("/flx-api/catalog",{cache:"no-store"});if(!r.ok)throw Error();items=await r.json();render()}catch{el("summary").textContent="Could not load the catalog. Refresh to retry."}}
+for(const id of ["filter","sort","search"])el(id).oninput=render;
+const buyerCode=/^#[a-f0-9]{16}$/.test(location.hash)?location.hash.slice(1):"";
+if(buyerCode){history.replaceState(null,"",location.pathname);const copy=button("Copy FLX code",async()=>{try{await navigator.clipboard.writeText(buyerCode);copy.textContent="Code copied"}catch{copy.textContent=buyerCode}});el("help").append(" ",copy);}
+const formatted=i=>i.prices?["BDT","INR","USD"].map(k=>k+" "+(i.prices[k]/100).toFixed(2)).join("  ·  "):i.price?i.currency+" "+(i.price/100).toFixed(2):"Free";
+async function stats(){
+ try{let r=await fetch("/flx-api/stats",{cache:"no-store"});if(!r.ok)throw Error();let data=await r.json();
+
+ el("online").textContent=data.online.toLocaleString()+" online";
+ el("online").title="Distinct FLX installations that checked in over the last two minutes";
+ 
+ }catch{el("online").textContent="Count unavailable"}}
+stats();setInterval(stats,30000);load()
+</script></html>

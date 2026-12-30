@@ -5,7 +5,7 @@ function flatMotd(v,depth=0){
  if(depth>10||v==null)return '';
  if(Array.isArray(v))return v.map(x=>flatMotd(x,depth+1)).join('').slice(0,512);
  if(typeof v==='object')return flatMotd(v.text??v.translate,depth+1)+flatMotd(v.extra,depth+1);
- return String(v).replace(/§[a-z0-9]/gi,'').slice(0,512)
+ return String(v).replace(/[§&][a-z0-9]/gi,'').slice(0,512)
 }
 function readStatus(b){
  let p=0;
