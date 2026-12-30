@@ -4,6 +4,7 @@ import { ArrowRight, CloseIcon, DownloadIcon, MenuIcon } from './Icons.jsx';
 import { DOWNLOAD_LABEL, DOWNLOAD_URL } from '../config.js';
 
 const LINKS = [
+  { label: 'Cosmetics', href: '#cosmetics' },
   { label: 'Emotes', href: '#emotes' },
   { label: 'Features', href: '#features' },
   { label: 'Screenshots', href: '#gallery' },

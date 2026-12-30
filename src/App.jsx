@@ -1,3 +1,4 @@
+import {BangladeshCollection,FlerixServer} from './components/Collection.jsx';
 import Emotes from './components/Emotes.jsx';
 import { useEffect, useRef } from 'react';
 import Navbar from './components/Navbar.jsx';
@@ -59,6 +60,7 @@ function Footer() {
         <nav className="footer__nav" aria-label="Footer" data-reveal style={{ '--delay': '90ms' }}>
           <span className="footer__nav-title">Explore</span>
           <a href="#features">Features</a>
+          <a href="#cosmetics">Cosmetics</a>
           <a href="#emotes">Emotes</a>
           <a href="#gallery">Screenshots</a>
           <a href="#hud">HUD editor</a>
@@ -89,6 +91,7 @@ function Footer() {
 }
 
 export default function App() {
+  useEffect(()=>{if(location.pathname==='/cosmetics'||location.hash==='#cosmetics')document.getElementById('cosmetics')?.scrollIntoView()},[]);
   const progressRef = useRef(null);
 
   useEffect(() => {
@@ -163,6 +166,7 @@ export default function App() {
         <Hero />
         <Marquee />
         <FeatureSlider />
+        <div className="bd-wrap"><FlerixServer /><BangladeshCollection /></div>
         <Emotes />
         <ShotGallery />
         <UnderTheHood />
