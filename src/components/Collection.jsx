@@ -2,21 +2,20 @@ import React from 'react';
 import './bd.css';
 const BD_ROOT='/bd/';
 async function getFlerixStatus(){const r=await fetch('/api/flerix');if(!r.ok)throw Error();return r.json()}
-const bdItems=[
- ['Bangladesh Flag Cape','Back',4],['Shaheed Minar Cape','Back',4],['Victory Wings','Wings',2],['Shapla Crown','Hats',0],['Bengal Tiger','Pets',5],['Bangladesh Pennant','Props',6]
-];
-function BangladeshCollection({category='all',query=''}){
+const bdItems=[["Bangladesh Flag Cape", "Back", 4], ["Shaheed Minar Cape", "Back", 4], ["Shapla Wings", "Wings", 2], ["Tiger Eyes Cape", "Back", 4], ["Royal Bengal Tiger", "Pets (L) / Props (R)", 5], ["Mini Rickshaw", "Pets (L) / Props (R)", 5], ["NXR Eclipse", "Hats", 0], ["NXR Celestial Crescent", "Back", 4], ["Baby Phoenix", "Pets (L) / Props (R)", 5]];
+function BangladeshCollection(props){return React.createElement(React.Fragment,null,...[false,true].map(extra=>React.createElement(FlxGroup,{...props,extra,key:String(extra)})))}
+function FlxGroup({extra,category='all',query=''}){
  const h=React.createElement,[selected,select]=React.useState(null),ref=React.useRef(null);
  const cards=bdItems.map(([name,slot,k],i)=>{
- if(!['all','owned',k].includes(category)||!(name+' '+slot+' Bangladesh Collection').toLowerCase().includes(query.trim().toLowerCase()))return null;
+ if((i>=6)!==extra||!['all','owned',k,k===5?6:k].includes(category)||!(name+' '+slot+(extra?' FLX Extras':' Bangladesh Collection')).toLowerCase().includes(query.trim().toLowerCase()))return null;
  return h('button',{type:'button',className:'bd-product',key:name,onClick:()=>{select(i);ref.current.showModal()}},
- h('img',{src:BD_ROOT+(i+1)+'.webp',loading:'lazy',alt:name+' on a player skin',width:1550,height:960}),
+ h('img',{src:BD_ROOT+(i+1)+'.webp',loading:'lazy',alt:name+' preview',width:800,height:600}),
  h('span',null,h('strong',null,name),h('small',null,slot),h('b',null,'Free')))
  }).filter(Boolean);
  if(!cards.length)return null;
- return h('section',{id:'cosmetics',className:'bd-store','aria-label':'Bangladesh Collection'},
- h('div',{className:'bd-heading'},h('i',{'aria-hidden':true}),h('h2',null,'Bangladesh Collection')),
- h('p',null,'Included with FLX 1.7.5 and later. Press Right Shift in game and open Cosmetics. Both capes are under Back.'),
+ return h('section',{id:extra?'extras':'cosmetics',className:'bd-store','aria-label':extra?'FLX Extras':'Bangladesh Collection'},
+ h('div',{className:'bd-heading'},h('i',{'aria-hidden':true}),h('h2',null,extra?'FLX Extras':'Bangladesh Collection')),
+ h('p',null,'FLX 1.7.8 · Right Shift → Cosmetics. Equip a pet in Pets for the left hand and Props for the right.'),
  h('div',{className:'bd-products'},...cards),
  h('dialog',{ref,className:'bd-lightbox','aria-label':'Cosmetic preview',onClick:e=>{if(e.target===ref.current)ref.current.close()},onClose:()=>select(null)},
  selected!==null&&h('div',null,h('img',{src:BD_ROOT+(selected+1)+'.webp',alt:bdItems[selected][0]}),h('p',null,bdItems[selected][0]+' · Free · Cosmetics → '+bdItems[selected][1]),h('button',{type:'button','aria-label':'Close preview',onClick:()=>ref.current.close()},'×'))))
