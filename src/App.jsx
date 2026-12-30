@@ -1,3 +1,4 @@
+import Emotes from './components/Emotes.jsx';
 import { useEffect, useRef } from 'react';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
@@ -11,7 +12,7 @@ import { DISCORD_URL, TAGLINE } from './config.js';
 import { ArrowUp, PixelStar } from './components/Icons.jsx';
 
 const MARQUEE_ITEMS = [
-  'FPS boost',
+  'FPS boost', '10 emotes',
   '112 modules',
   'HUD editor',
   'Capes & cosmetics',
@@ -58,6 +59,7 @@ function Footer() {
         <nav className="footer__nav" aria-label="Footer" data-reveal style={{ '--delay': '90ms' }}>
           <span className="footer__nav-title">Explore</span>
           <a href="#features">Features</a>
+          <a href="#emotes">Emotes</a>
           <a href="#gallery">Screenshots</a>
           <a href="#hud">HUD editor</a>
           <a href="#about">About</a>
@@ -161,6 +163,7 @@ export default function App() {
         <Hero />
         <Marquee />
         <FeatureSlider />
+        <Emotes />
         <ShotGallery />
         <UnderTheHood />
         <About />
