@@ -1,5 +1,5 @@
 export const DOWNLOAD_URL =
-  'https://github.com/Xiterog/flerix-client/releases/download/v1.7.5/FLERIX-CLIENT-1.7.5-x64.exe';
+  'https://github.com/Xiterog/flerix-client/releases/download/v1.8.1/FLERIX-CLIENT-1.8.1-x64.exe';
 
 export const DOWNLOAD_LABEL = 'Download for Windows';
 
