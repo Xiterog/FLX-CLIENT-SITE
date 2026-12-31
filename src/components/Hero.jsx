@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowRight, DownloadIcon, Sparkle } from './Icons.jsx';
-import { DOWNLOAD_LABEL, DOWNLOAD_URL } from '../config.js';
+import { COSMETICS_URL, DOWNLOAD_LABEL, DOWNLOAD_URL } from '../config.js';
 
 export default function Hero() {
   return (
@@ -50,9 +50,14 @@ export default function Hero() {
               <DownloadIcon size={18} />
               <span>{DOWNLOAD_LABEL}</span>
             </a>
+            <span className="hero__actions-break" aria-hidden="true" />
             <a className="btn btn--ghost" href="#features">
               Explore features
               <ArrowDown size={17} />
+            </a>
+            <a className="btn btn--ghost btn--ghost-right" href={COSMETICS_URL}>
+              Cosmetics
+              <ArrowRight size={17} />
             </a>
           </div>
 
