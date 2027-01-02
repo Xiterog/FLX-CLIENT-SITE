@@ -2,7 +2,7 @@
   "redirects": [
     {
       "source": "/download",
-      "destination": "https://github.com/Xiterog/flerix-client/releases/download/v1.8.2/FLERIX-CLIENT-1.8.2-x64.exe",
+      "destination": "https://github.com/Xiterog/flerix-client/releases/download/v1.8.3/FLERIX-CLIENT-1.8.3-x64.exe",
       "permanent": false
     }
   ],
